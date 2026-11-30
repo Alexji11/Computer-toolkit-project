@@ -1,0 +1,498 @@
+[
+    {
+        "id": "sb_tab",
+        "type": "tab",
+        "label": "StudyBuddy",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "095e4e4c64bf4573",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b276a8598373ecd7",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "sb_serialcfg",
+        "type": "serial-port",
+        "name": "Arduino COM5",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "sb2_theme",
+        "type": "ui-theme",
+        "name": "StudyBuddy theme",
+        "colors": {
+            "surface": "#2e7d32",
+            "primary": "#2e7d32",
+            "bgPage": "#f1f5f1",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cfd8cf"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "sb2_page_live",
+        "type": "ui-page",
+        "name": "Live view",
+        "ui": "095e4e4c64bf4573",
+        "path": "/live",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "sb2_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "sb2_grp_env",
+        "type": "ui-group",
+        "name": "Study environment",
+        "page": "sb2_page_live",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "sb2_grp_hist",
+        "type": "ui-group",
+        "name": "History (last 10 min)",
+        "page": "sb2_page_live",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "sb_serialin",
+        "type": "serial in",
+        "z": "sb_tab",
+        "name": "Arduino in",
+        "serial": "sb_serialcfg",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "sb_parse"
+            ]
+        ]
+    },
+    {
+        "id": "sb_parse",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Validate & parse (regex)",
+        "func": "// Validates and parses one line from the Arduino.\n// Expected format: T:23.5;H:58.0;L:450;D:35\nconst line = String(msg.payload).trim();\n\n// 1. Button event -> output 2\nif (line === \"BTN:PRESSED\") {\n    return [null, { topic: \"button\", payload: \"pressed\" }];\n}\n\n// 2. Answers to our commands (ACK / ERR) are not sensor data -> ignore\nif (line.startsWith(\"ACK:\") || line.startsWith(\"ERR:\")) {\n    return null;\n}\n\n// 3. Check the format with a regular expression\n//    T: number with optional decimals (can be negative)\n//    H: number with optional decimals\n//    L: whole number with 1-4 digits (0-1023)\n//    D: whole number with 1-4 digits\nconst pattern = /^T:(-?\\d+(?:\\.\\d+)?);H:(\\d+(?:\\.\\d+)?);L:(\\d{1,4});D:(\\d{1,4})$/;\nconst match = line.match(pattern);\n\nif (!match) {\n    node.warn(\"Ignored malformed message: \" + line);\n    return null;   // malformed -> ignored, not shown\n}\n\n// 4. Convert the text pieces to numbers\nconst temperature = parseFloat(match[1]);\nconst humidity    = parseFloat(match[2]);\nconst lightRaw    = parseInt(match[3]);\nlet   distance    = parseInt(match[4]);\n\n// 5. Values outside the physical range are impossible -> ignore the message\nif (lightRaw > 1023 || humidity > 100) {\n    node.warn(\"Ignored out-of-range message: \" + line);\n    return null;\n}\n\n// 6. The HC-SR04 only measures 2-400 cm reliably; other values are sensor errors\nif (distance < 2 || distance > 400) {\n    distance = null;\n}\n\nmsg.topic = \"sensors\";\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    distance: distance\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "sb_dbg_data",
+                "sb2_split"
+            ],
+            [
+                "sb_dbg_btn"
+            ]
+        ]
+    },
+    {
+        "id": "sb_dbg_data",
+        "type": "debug",
+        "z": "sb_tab",
+        "name": "Sensor data",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 610,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "sb_dbg_btn",
+        "type": "debug",
+        "z": "sb_tab",
+        "name": "Button",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "sb2_split",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Split for dashboard",
+        "func": "// Takes the parsed sensor data and prepares one message per dashboard widget.\nconst d = msg.payload;\n\n// Light: convert the raw value (0-1023, 10-bit ADC) to a percentage\nconst lightPercent = Math.round(d.lightRaw / 1023 * 100);\n\nconst temp     = { payload: d.temperature };\nconst hum      = { payload: d.humidity };\nconst light    = { payload: lightPercent };\nconst lightRaw = { payload: d.lightRaw + \" / 1023  →  \" + lightPercent + \" %\" };\nconst distance = { payload: d.distance === null ? \"no valid reading\" : d.distance + \" cm\" };\n\n// The chart gets two lines; the topic is the name of each line\nconst chart = [\n    { topic: \"Temperature (°C)\", payload: d.temperature },\n    { topic: \"Humidity (%)\",     payload: d.humidity }\n];\n\nreturn [temp, hum, light, lightRaw, distance, chart];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 240,
+        "wires": [
+            [
+                "sb2_g_temp"
+            ],
+            [
+                "sb2_g_hum"
+            ],
+            [
+                "sb2_g_light"
+            ],
+            [
+                "sb2_t_lightraw"
+            ],
+            [
+                "sb2_t_dist"
+            ],
+            [
+                "sb2_chart"
+            ]
+        ]
+    },
+    {
+        "id": "sb2_g_temp",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Temperature gauge",
+        "group": "sb2_grp_env",
+        "order": 1,
+        "width": 2,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#4fc3f7"
+            },
+            {
+                "from": "20",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "24",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": "40",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1010,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb2_g_hum",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Humidity gauge",
+        "group": "sb2_grp_env",
+        "order": 2,
+        "width": 2,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffc800"
+            },
+            {
+                "from": "40",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "60",
+                "color": "#4fc3f7"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1000,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb2_g_light",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Light gauge",
+        "group": "sb2_grp_env",
+        "order": 3,
+        "width": 2,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ea5353"
+            },
+            {
+                "from": "59",
+                "color": "#5cd65c"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 990,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb2_t_lightraw",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb2_grp_env",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "name": "Light raw vs %",
+        "label": "Light (raw → %)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1000,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "sb2_t_dist",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb2_grp_env",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "name": "Distance",
+        "label": "Distance to student",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 990,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "sb2_chart",
+        "type": "ui-chart",
+        "z": "sb_tab",
+        "group": "sb2_grp_hist",
+        "name": "History chart",
+        "label": "Temperature & humidity",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#ea5353",
+            "#4fc3f7",
+            "#5cd65c",
+            "#ffc800",
+            "#9467bd",
+            "#8c564b",
+            "#e377c2",
+            "#7f7f7f",
+            "#bcbd22"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 5,
+        "className": "",
+        "interpolation": "linear",
+        "x": 990,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e331dd7515abcd86",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0",
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
