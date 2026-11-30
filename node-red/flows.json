@@ -1,0 +1,108 @@
+[
+    {
+        "id": "sb_tab",
+        "type": "tab",
+        "label": "StudyBuddy",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "sb_serialin",
+        "type": "serial in",
+        "z": "sb_tab",
+        "name": "Arduino in",
+        "serial": "sb_serialcfg",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "sb_parse"
+            ]
+        ]
+    },
+    {
+        "id": "sb_parse",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Validate & parse (regex)",
+        "func": "// Validates and parses one line from the Arduino.\n// Expected format: T:23.5;H:58.0;L:450;D:35\nconst line = String(msg.payload).trim();\n\n// 1. Button event -> output 2\nif (line === \"BTN:PRESSED\") {\n    return [null, { topic: \"button\", payload: \"pressed\" }];\n}\n\n// 2. Answers to our commands (ACK / ERR) are not sensor data -> ignore\nif (line.startsWith(\"ACK:\") || line.startsWith(\"ERR:\")) {\n    return null;\n}\n\n// 3. Check the format with a regular expression\n//    T: number with optional decimals (can be negative)\n//    H: number with optional decimals\n//    L: whole number with 1-4 digits (0-1023)\n//    D: whole number with 1-4 digits\nconst pattern = /^T:(-?\\d+(?:\\.\\d+)?);H:(\\d+(?:\\.\\d+)?);L:(\\d{1,4});D:(\\d{1,4})$/;\nconst match = line.match(pattern);\n\nif (!match) {\n    node.warn(\"Ignored malformed message: \" + line);\n    return null;   // malformed -> ignored, not shown\n}\n\n// 4. Convert the text pieces to numbers\nconst temperature = parseFloat(match[1]);\nconst humidity    = parseFloat(match[2]);\nconst lightRaw    = parseInt(match[3]);\nlet   distance    = parseInt(match[4]);\n\n// 5. Values outside the physical range are impossible -> ignore the message\nif (lightRaw > 1023 || humidity > 100) {\n    node.warn(\"Ignored out-of-range message: \" + line);\n    return null;\n}\n\n// 6. The HC-SR04 only measures 2-400 cm reliably; other values are sensor errors\nif (distance < 2 || distance > 400) {\n    distance = null;\n}\n\nmsg.topic = \"sensors\";\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    distance: distance\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "sb_dbg_data"
+            ],
+            [
+                "sb_dbg_btn"
+            ]
+        ]
+    },
+    {
+        "id": "sb_dbg_data",
+        "type": "debug",
+        "z": "sb_tab",
+        "name": "Sensor data",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 610,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "sb_dbg_btn",
+        "type": "debug",
+        "z": "sb_tab",
+        "name": "Button",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "sb_serialcfg",
+        "type": "serial-port",
+        "name": "Arduino COM5",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "163d49b9a210d412",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
