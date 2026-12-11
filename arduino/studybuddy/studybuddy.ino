@@ -5,6 +5,7 @@
 // Shows:  comfort level on an RGB LED (green / yellow / red)
 // Alerts: buzzer beeps when the comfort becomes bad
 // Input:  push button (Pomodoro start/pause)
+//         tilt switch in the phone holder (detects when the phone is picked up)
 // Sends:  all data to Node-RED over the serial port (USB)
 //
 // Serial message format (Arduino -> Node-RED), one line every second:
@@ -12,6 +13,9 @@
 //   example: T:23.5;H:58.0;L:450;D:35
 // Button event (sent when the button is pressed):
 //   BTN:PRESSED
+// Phone holder events (tilt switch):
+//   PHONE:UP    the phone was picked up (holder tilted)
+//   PHONE:DOWN  the phone is back on the holder
 //
 // Commands (Node-RED -> Arduino), one per line, format KEY:VALUE
 //   MUTE:1 / MUTE:0     mute or unmute the buzzer
@@ -28,6 +32,7 @@
 
 // ---------- Pins ----------
 const int DHT_PIN    = 2;
+const int TILT_PIN   = 3;
 const int BUTTON_PIN = 4;
 const int TRIG_PIN   = 7;
 const int ECHO_PIN   = 8;
@@ -42,16 +47,18 @@ float tempMin  = 20.0;   // °C
 float tempMax  = 24.0;   // °C
 float humMin   = 40.0;   // %
 float humMax   = 60.0;   // %
-int   lightMin = 600;    // raw value 0-1023, where 0 = dark, 1023 = bright
+int   lightMin = 600;    // raw value 0-1023, below this it is too dark (calibrated at my desk)
 
 // ---------- Timing: millis() instead of delay() ----------
 const unsigned long SEND_INTERVAL = 1000;  // send data every 1 second
 const unsigned long DHT_INTERVAL  = 2000;  // the DHT11 can only measure every 2 seconds
 const unsigned long DEBOUNCE_TIME = 50;    // ignore button bouncing for 50 ms
+const unsigned long TILT_STABLE_TIME = 300; // the tilt switch must be stable for 300 ms
 
 unsigned long lastSendTime     = 0;
 unsigned long lastDhtTime      = 0;
 unsigned long lastButtonChange = 0;
+unsigned long lastTiltChange   = 0;
 unsigned long buzzerOffTime    = 0;        // 0 = buzzer is off
 
 // ---------- Sensor values ----------
@@ -65,6 +72,8 @@ int   distanceCm  = 0;
 bool lastButtonState  = HIGH;  // HIGH = not pressed (INPUT_PULLUP)
 int  lastComfortLevel = 0;     // 0 = good, 1 = medium, 2 = bad
 bool muted            = false; // true = buzzer is silenced
+bool tiltReading      = LOW;   // last raw reading of the tilt switch
+bool tiltState        = LOW;   // stable state of the tilt switch (LOW = upright)
 String inputBuffer    = "";    // characters of the command being received
 
 
@@ -75,6 +84,9 @@ void setup() {
   Serial.begin(9600);
 
   pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(TILT_PIN, INPUT_PULLUP);
+  tiltReading = digitalRead(TILT_PIN);
+  tiltState = tiltReading;
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
   pinMode(RED_PIN, OUTPUT);
@@ -109,6 +121,7 @@ void loop() {
 
   // As often as possible: check the button, read commands, switch the buzzer off in time
   checkButton();
+  checkTilt();
   readCommands();
   updateBuzzer(now);
 }
@@ -208,6 +221,29 @@ void checkButton() {
 
 
 // =====================================================================
+// Phone holder (tilt switch)
+// =====================================================================
+
+// The tilt switch sits in the phone holder on the desk.
+// Upright = the switch is closed = LOW (INPUT_PULLUP), tilted = open = HIGH.
+// The metal ball inside bounces, so the new state must be stable for 300 ms.
+void checkTilt() {
+  bool reading = digitalRead(TILT_PIN);
+
+  if (reading != tiltReading) {        // the reading changed: start waiting again
+    tiltReading = reading;
+    lastTiltChange = millis();
+  }
+
+  if (millis() - lastTiltChange > TILT_STABLE_TIME && reading != tiltState) {
+    tiltState = reading;               // the new state is stable: accept it
+    if (tiltState == HIGH) Serial.println("PHONE:UP");
+    else                   Serial.println("PHONE:DOWN");
+  }
+}
+
+
+// =====================================================================
 // Buzzer (non-blocking)
 // =====================================================================
 
@@ -231,7 +267,7 @@ void updateBuzzer(unsigned long now) {
 // Serial communication
 // =====================================================================
 
-// Sends one line with all sensor values
+// Sends one line with all sensor values, e.g. T:23.5;H:58.0;L:450;D:35
 void sendData() {
   Serial.print("T:");
   Serial.print(temperature, 1);   // 1 decimal
