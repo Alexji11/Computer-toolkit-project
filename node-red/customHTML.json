@@ -1,0 +1,1684 @@
+[
+    {
+        "id": "sb_tab",
+        "type": "tab",
+        "label": "StudyBuddy",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "095e4e4c64bf4573",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "b276a8598373ecd7",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "sb_serialcfg",
+        "type": "serial-port",
+        "name": "Arduino COM5",
+        "serialport": "COM5",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "sb2_theme",
+        "type": "ui-theme",
+        "name": "StudyBuddy theme",
+        "colors": {
+            "surface": "#2e7d32",
+            "primary": "#2e7d32",
+            "bgPage": "#f1f5f1",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cfd8cf"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "sb2_page_live",
+        "type": "ui-page",
+        "name": "Live view",
+        "ui": "095e4e4c64bf4573",
+        "path": "/live",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "sb2_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "sb2_grp_env",
+        "type": "ui-group",
+        "name": "Study environment",
+        "page": "sb2_page_live",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "sb2_grp_hist",
+        "type": "ui-group",
+        "name": "History (last 10 min)",
+        "page": "sb2_page_live",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "sb3_grp_stats",
+        "type": "ui-group",
+        "name": "Statistics (last 60 readings)",
+        "page": "sb7_page_stats",
+        "width": "6",
+        "height": "1",
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "sb4_grp_alert",
+        "type": "ui-group",
+        "name": "Status",
+        "page": "sb2_page_live",
+        "width": "12",
+        "height": "1",
+        "order": 0,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "sb5_grp_comfort",
+        "type": "ui-group",
+        "name": "Comfort score",
+        "page": "sb2_page_live",
+        "width": "6",
+        "height": "1",
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "sb6_page_settings",
+        "type": "ui-page",
+        "name": "Settings",
+        "ui": "095e4e4c64bf4573",
+        "path": "/settings",
+        "icon": "cog",
+        "layout": "grid",
+        "theme": "sb2_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "sb6_grp_buzzer",
+        "type": "ui-group",
+        "name": "Buzzer",
+        "page": "sb6_page_settings",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "sb6_grp_thr",
+        "type": "ui-group",
+        "name": "Comfort thresholds",
+        "page": "sb6_page_settings",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "sb7_page_stats",
+        "type": "ui-page",
+        "name": "Statistics",
+        "ui": "095e4e4c64bf4573",
+        "path": "/statistics",
+        "icon": "chart-line",
+        "layout": "grid",
+        "theme": "sb2_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "sb7_grp_adv",
+        "type": "ui-group",
+        "name": "Study session insights",
+        "page": "sb7_page_stats",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "sb_serialin",
+        "type": "serial in",
+        "z": "sb_tab",
+        "name": "Arduino in",
+        "serial": "sb_serialcfg",
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "sb_parse"
+            ]
+        ]
+    },
+    {
+        "id": "sb_parse",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Validate & parse (regex)",
+        "func": "// Validates and parses one line from the Arduino.\n// Expected format: T:23.5;H:58.0;L:450;D:35\nconst line = String(msg.payload).trim();\n\n// 1. Button event -> output 2\nif (line === \"BTN:PRESSED\") {\n    return [null, { topic: \"button\", payload: \"pressed\" }];\n}\n\n// 2. Answers to our commands (ACK / ERR) are not sensor data -> ignore\nif (line.startsWith(\"ACK:\") || line.startsWith(\"ERR:\")) {\n    return null;\n}\n\n// 3. Check the format with a regular expression\n//    T: number with optional decimals (can be negative)\n//    H: number with optional decimals\n//    L: whole number with 1-4 digits (0-1023)\n//    D: whole number with 1-4 digits\nconst pattern = /^T:(-?\\d+(?:\\.\\d+)?);H:(\\d+(?:\\.\\d+)?);L:(\\d{1,4});D:(\\d{1,4})$/;\nconst match = line.match(pattern);\n\nif (!match) {\n    node.warn(\"Ignored malformed message: \" + line);\n    return null;   // malformed -> ignored, not shown\n}\n\n// 4. Convert the text pieces to numbers\nconst temperature = parseFloat(match[1]);\nconst humidity    = parseFloat(match[2]);\nconst lightRaw    = parseInt(match[3]);\nlet   distance    = parseInt(match[4]);\n\n// 5. Values outside the physical range are impossible -> ignore the message\nif (lightRaw > 1023 || humidity > 100) {\n    node.warn(\"Ignored out-of-range message: \" + line);\n    return null;\n}\n\n// 6. The HC-SR04 only measures 2-400 cm reliably; other values are sensor errors\nif (distance < 2 || distance > 400) {\n    distance = null;\n}\n\nmsg.topic = \"sensors\";\nmsg.payload = {\n    temperature: temperature,\n    humidity: humidity,\n    lightRaw: lightRaw,\n    distance: distance\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "sb_dbg_data",
+                "sb2_split",
+                "sb3_stats",
+                "sb4_check",
+                "sb5_score",
+                "sb7_adv"
+            ],
+            [
+                "sb_dbg_btn",
+                "sb6_pomo"
+            ]
+        ]
+    },
+    {
+        "id": "sb_dbg_data",
+        "type": "debug",
+        "z": "sb_tab",
+        "name": "Sensor data",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 610,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "sb_dbg_btn",
+        "type": "debug",
+        "z": "sb_tab",
+        "name": "Button",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "sb2_split",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Split for dashboard",
+        "func": "// Takes the parsed sensor data and prepares one message per dashboard widget.\nconst d = msg.payload;\n\n// Light: convert the raw value (0-1023, 10-bit ADC) to a percentage\nconst lightPercent = Math.round(d.lightRaw / 1023 * 100);\n\nconst temp     = { payload: d.temperature };\nconst hum      = { payload: d.humidity };\nconst light    = { payload: lightPercent };\nconst lightRaw = { payload: d.lightRaw + \" / 1023  →  \" + lightPercent + \" %\" };\nconst distance = { payload: d.distance === null ? \"no valid reading\" : d.distance + \" cm\" };\n\n// The chart gets two lines; the topic is the name of each line\nconst chart = [\n    { topic: \"Temperature (°C)\", payload: d.temperature },\n    { topic: \"Humidity (%)\",     payload: d.humidity }\n];\n\nreturn [temp, hum, light, lightRaw, distance, chart];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 990,
+        "y": 240,
+        "wires": [
+            [
+                "sb2_g_temp"
+            ],
+            [
+                "sb2_g_hum"
+            ],
+            [
+                "sb2_g_light"
+            ],
+            [
+                "sb2_t_lightraw"
+            ],
+            [
+                "sb2_t_dist"
+            ],
+            [
+                "sb2_chart"
+            ]
+        ]
+    },
+    {
+        "id": "sb2_g_temp",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Temperature gauge",
+        "group": "sb2_grp_env",
+        "order": 1,
+        "width": 2,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#4fc3f7"
+            },
+            {
+                "from": "20",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "24",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": "40",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1010,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb2_g_hum",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Humidity gauge",
+        "group": "sb2_grp_env",
+        "order": 2,
+        "width": 2,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffc800"
+            },
+            {
+                "from": "40",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "60",
+                "color": "#4fc3f7"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1240,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb2_g_light",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Light gauge",
+        "group": "sb2_grp_env",
+        "order": 3,
+        "width": 2,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ea5353"
+            },
+            {
+                "from": "59",
+                "color": "#5cd65c"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1230,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb2_t_lightraw",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb2_grp_env",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "name": "Light raw vs %",
+        "label": "Light (raw → %)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1240,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "sb2_t_dist",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb2_grp_env",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "name": "Distance",
+        "label": "Distance to student",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1350,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "sb2_chart",
+        "type": "ui-chart",
+        "z": "sb_tab",
+        "group": "sb2_grp_hist",
+        "name": "History chart",
+        "label": "Temperature & humidity",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#ea5353",
+            "#4fc3f7",
+            "#5cd65c",
+            "#ffc800",
+            "#9467bd",
+            "#8c564b",
+            "#e377c2",
+            "#7f7f7f",
+            "#bcbd22"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 5,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1350,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb3_stats",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Statistics (min / avg / max)",
+        "func": "// Keeps the last N readings and calculates min, max and average.\nconst N = 60;   // 60 readings = the last minute (1 reading per second)\n\n// Reset (we will add a reset button on the dashboard later)\nif (msg.topic === \"reset\") {\n    context.set(\"history\", { temperature: [], humidity: [], light: [] });\n    return [{ payload: \"-\" }, { payload: \"-\" }, { payload: \"-\" }];\n}\n\nconst d = msg.payload;\n\n// context = the memory of this node: it keeps the lists between messages\nlet history = context.get(\"history\") || { temperature: [], humidity: [], light: [] };\n\n// Adds a value to a list and keeps only the last N values\nfunction addValue(list, value) {\n    list.push(value);                  // add the newest value at the end\n    if (list.length > N) list.shift(); // remove the oldest value at the start\n}\n\naddValue(history.temperature, d.temperature);\naddValue(history.humidity, d.humidity);\naddValue(history.light, Math.round(d.lightRaw / 1023 * 100));  // light in %\ncontext.set(\"history\", history);\n\n// Calculates min, average and max of a list and returns it as text\nfunction stats(list, unit, decimals) {\n    const min = Math.min(...list);\n    const max = Math.max(...list);\n    const avg = list.reduce((sum, value) => sum + value, 0) / list.length;\n    return \"min \" + min.toFixed(decimals) +\n           \"  ·  avg \" + avg.toFixed(decimals) +\n           \"  ·  max \" + max.toFixed(decimals) + \" \" + unit;\n}\n\nreturn [\n    { payload: stats(history.temperature, \"°C\", 1) },\n    { payload: stats(history.humidity, \"%\", 0) },\n    { payload: stats(history.light, \"%\", 0) }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 500,
+        "wires": [
+            [
+                "sb3_t_temp"
+            ],
+            [
+                "sb3_t_hum"
+            ],
+            [
+                "sb3_t_light"
+            ]
+        ]
+    },
+    {
+        "id": "sb3_t_temp",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb3_grp_stats",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Stats temperature",
+        "label": "Temperature",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1380,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "sb3_t_hum",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb3_grp_stats",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Stats humidity",
+        "label": "Humidity",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1380,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "sb3_t_light",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb3_grp_stats",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "Stats light",
+        "label": "Light",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1380,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "sb4_check",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Check thresholds (alert)",
+        "func": "// Checks every value against its comfort range and creates alerts.\n// The thresholds are stored in the flow context, so later (Tier 2)\n// the dashboard can change them without changing this code.\nconst t = flow.get(\"thresholds\") || {\n    tempMin: 20, tempMax: 24,   // °C\n    humMin: 40,  humMax: 60,    // %\n    lightMin: 59                // % (= raw 600, calibrated at my desk)\n};\n\nconst d = msg.payload;\nconst lightPercent = Math.round(d.lightRaw / 1023 * 100);\n\n// Make a list of everything that is outside its range\nconst problems = [];\nif (d.temperature > t.tempMax) problems.push(\"Too warm (\" + d.temperature + \" °C)\");\nif (d.temperature < t.tempMin) problems.push(\"Too cold (\" + d.temperature + \" °C)\");\nif (d.humidity > t.humMax)     problems.push(\"Too humid (\" + d.humidity + \" %)\");\nif (d.humidity < t.humMin)     problems.push(\"Too dry (\" + d.humidity + \" %)\");\nif (lightPercent < t.lightMin) problems.push(\"Too dark (\" + lightPercent + \" %)\");\n\nconst statusText = problems.length === 0\n    ? \"✅ Everything OK – good conditions to study\"\n    : \"⚠️ \" + problems.join(\"  ·  \");\n\n// Send a pop-up notification only when the situation changes,\n// otherwise it would pop up every second\nconst previous = context.get(\"previous\") || \"\";\ncontext.set(\"previous\", statusText);\n\nlet notification = null;\nif (statusText !== previous && problems.length > 0) {\n    notification = { payload: \"⚠️ \" + problems.join(\", \") };\n}\n\nreturn [{ payload: statusText }, notification];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1030,
+        "y": 660,
+        "wires": [
+            [
+                "sb8_banner"
+            ],
+            [
+                "sb4_notify"
+            ]
+        ]
+    },
+    {
+        "id": "sb5_score",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Comfort score (0-100)",
+        "func": "// Calculates a comfort score from 0 to 100 for studying.\n// Start with 100 points and subtract points for every value outside its range.\nconst t = flow.get(\"thresholds\") || {\n    tempMin: 20, tempMax: 24,\n    humMin: 40,  humMax: 60,\n    lightMin: 59\n};\n\nconst d = msg.payload;\nconst lightPercent = Math.round(d.lightRaw / 1023 * 100);\nlet score = 100;\n\n// Temperature: -10 points for every degree outside the range\nif (d.temperature > t.tempMax) score -= (d.temperature - t.tempMax) * 10;\nif (d.temperature < t.tempMin) score -= (t.tempMin - d.temperature) * 10;\n\n// Humidity: -1 point for every % outside the range\nif (d.humidity > t.humMax) score -= (d.humidity - t.humMax);\nif (d.humidity < t.humMin) score -= (t.humMin - d.humidity);\n\n// Light: up to -30 points, the darker the more points\nif (lightPercent < t.lightMin) {\n    score -= (t.lightMin - lightPercent) / t.lightMin * 30;\n}\n\n// Keep the score between 0 and 100 and round it\nscore = Math.round(Math.max(0, Math.min(100, score)));\n\n// A short advice for the student\nlet advice;\nif (score >= 80)      advice = \"😊 Great place to study\";\nelse if (score >= 50) advice = \"😐 OK, but could be better\";\nelse                  advice = \"😟 Bad conditions – fix the alerts above\";\n\nreturn [{ payload: score }, { payload: advice }];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 980,
+        "y": 800,
+        "wires": [
+            [
+                "sb5_g_score"
+            ],
+            [
+                "sb5_t_advice"
+            ]
+        ]
+    },
+    {
+        "id": "sb5_g_score",
+        "type": "ui-gauge",
+        "z": "sb_tab",
+        "name": "Comfort gauge",
+        "group": "sb5_grp_comfort",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "rounded",
+        "title": "Comfort",
+        "units": "/ 100",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ea5353"
+            },
+            {
+                "from": "50",
+                "color": "#ffc800"
+            },
+            {
+                "from": "80",
+                "color": "#5cd65c"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1230,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb5_t_advice",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb5_grp_comfort",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "name": "Comfort advice",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "x": 1230,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "sb6_btn_start",
+        "type": "ui-button",
+        "z": "sb_tab",
+        "group": "sb4_grp_alert",
+        "name": "Start Pomodoro (25 min)",
+        "label": "Start Pomodoro (25 min)",
+        "order": 2,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "timer",
+        "iconPosition": "left",
+        "payload": "start",
+        "payloadType": "str",
+        "topic": "pomodoro",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 610,
+        "y": 920,
+        "wires": [
+            [
+                "sb6_pomo"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_btn_demo",
+        "type": "ui-button",
+        "z": "sb_tab",
+        "group": "sb4_grp_alert",
+        "name": "Demo (1 min)",
+        "label": "Demo (1 min)",
+        "order": 3,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "play",
+        "iconPosition": "left",
+        "payload": "demo",
+        "payloadType": "str",
+        "topic": "pomodoro",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 590,
+        "y": 960,
+        "wires": [
+            [
+                "sb6_pomo"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_btn_stop",
+        "type": "ui-button",
+        "z": "sb_tab",
+        "group": "sb4_grp_alert",
+        "name": "Stop",
+        "label": "Stop",
+        "order": 4,
+        "width": "4",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "stop",
+        "iconPosition": "left",
+        "payload": "stop",
+        "payloadType": "str",
+        "topic": "pomodoro",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 570,
+        "y": 1000,
+        "wires": [
+            [
+                "sb6_pomo"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_tick",
+        "type": "inject",
+        "z": "sb_tab",
+        "name": "Every second",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "tick",
+        "x": 600,
+        "y": 1040,
+        "wires": [
+            [
+                "sb6_pomo"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_pomo",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Pomodoro timer",
+        "func": "// Pomodoro timer: a study session, then a beep on the Arduino.\nconst STUDY_MIN = 25;\nlet end = context.get(\"end\") || null;   // time (ms) when the session ends, null = not running\n\n// 1. Start / stop from the dashboard buttons, or toggle with the button on the Arduino\nif (msg.topic === \"pomodoro\" || msg.topic === \"button\") {\n    let minutes = 0;\n    if (msg.topic === \"button\") {\n        minutes = (end === null) ? STUDY_MIN : 0;   // physical button: start if stopped, stop if running\n    } else if (msg.payload === \"start\") {\n        minutes = STUDY_MIN;\n    } else if (msg.payload === \"demo\") {\n        minutes = 1;                                // short session to show in the demo/video\n    }\n\n    if (minutes > 0) {\n        end = Date.now() + minutes * 60 * 1000;\n        context.set(\"end\", end);\n        return [\n            { payload: \"⏱️ \" + minutes + \":00 left\" },\n            { payload: \"BEEP:100\\n\" },                               // short beep = started\n            { payload: \"🍅 Pomodoro started: \" + minutes + \" min of focus!\" }\n        ];\n    }\n    context.set(\"end\", null);\n    return [{ payload: \"Not running\" }, null, null];\n}\n\n// 2. Every second (tick): update the countdown\nif (end === null) return null;\n\nconst left = end - Date.now();\nif (left <= 0) {\n    context.set(\"end\", null);\n    return [\n        { payload: \"✅ Finished – take a 5 minute break!\" },\n        { payload: \"BEEP:1000\\n\" },                                 // long beep = finished\n        { payload: \"🍅 Pomodoro finished – time for a break!\" }\n    ];\n}\nconst min = Math.floor(left / 60000);\nconst sec = Math.floor((left % 60000) / 1000);\nreturn [{ payload: \"⏱️ \" + min + \":\" + String(sec).padStart(2, \"0\") + \" left\" }, null, null];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 960,
+        "wires": [
+            [
+                "sb6_t_pomo"
+            ],
+            [
+                "sb6_serialout"
+            ],
+            [
+                "sb6_notify"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_t_pomo",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb4_grp_alert",
+        "order": 5,
+        "width": "12",
+        "height": "1",
+        "name": "Pomodoro countdown",
+        "label": "🍅 Pomodoro",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1170,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "sb6_notify",
+        "type": "ui-notification",
+        "z": "sb_tab",
+        "ui": "095e4e4c64bf4573",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#2e7d32",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 0,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Pomodoro notification",
+        "x": 1180,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "sb6_sw_mute",
+        "type": "ui-switch",
+        "z": "sb_tab",
+        "name": "Mute buzzer",
+        "label": "Mute buzzer 🔇",
+        "group": "sb6_grp_buzzer",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": false,
+        "topic": "mute",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 590,
+        "y": 1100,
+        "wires": [
+            [
+                "sb6_mute"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_mute",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Mute -> command",
+        "func": "// Dashboard switch -> command for the Arduino (it needs a new line at the end)\nmsg.payload = msg.payload ? \"MUTE:1\\n\" : \"MUTE:0\\n\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 900,
+        "y": 1100,
+        "wires": [
+            [
+                "sb6_serialout"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_sl_tmin",
+        "type": "ui-slider",
+        "z": "sb_tab",
+        "group": "sb6_grp_thr",
+        "name": "Min temperature (°C)",
+        "label": "Min temperature (°C)",
+        "tooltip": "",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "tempMin",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": "10",
+        "max": "30",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 900,
+        "y": 1220,
+        "wires": [
+            [
+                "sb6_apply"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_sl_tmax",
+        "type": "ui-slider",
+        "z": "sb_tab",
+        "group": "sb6_grp_thr",
+        "name": "Max temperature (°C)",
+        "label": "Max temperature (°C)",
+        "tooltip": "",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "tempMax",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": "15",
+        "max": "35",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 900,
+        "y": 1260,
+        "wires": [
+            [
+                "sb6_apply"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_sl_hmin",
+        "type": "ui-slider",
+        "z": "sb_tab",
+        "group": "sb6_grp_thr",
+        "name": "Min humidity (%)",
+        "label": "Min humidity (%)",
+        "tooltip": "",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "humMin",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": "0",
+        "max": "100",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 890,
+        "y": 1300,
+        "wires": [
+            [
+                "sb6_apply"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_sl_hmax",
+        "type": "ui-slider",
+        "z": "sb_tab",
+        "group": "sb6_grp_thr",
+        "name": "Max humidity (%)",
+        "label": "Max humidity (%)",
+        "tooltip": "",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "humMax",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": "0",
+        "max": "100",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 890,
+        "y": 1340,
+        "wires": [
+            [
+                "sb6_apply"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_sl_lmin",
+        "type": "ui-slider",
+        "z": "sb_tab",
+        "group": "sb6_grp_thr",
+        "name": "Min light (%)",
+        "label": "Min light (%)",
+        "tooltip": "",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "lightMin",
+        "topicType": "str",
+        "thumbLabel": "always",
+        "showTicks": "always",
+        "min": "0",
+        "max": "100",
+        "step": "1",
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 880,
+        "y": 1380,
+        "wires": [
+            [
+                "sb6_apply"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_apply",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Apply threshold",
+        "func": "// A slider changed: save the new threshold and send it to the Arduino.\n// The thresholds in the flow context are used by \"Check thresholds\" and \"Comfort score\",\n// the command makes the RGB LED on the Arduino use the same limits.\nlet t = flow.get(\"thresholds\") || { tempMin: 20, tempMax: 24, humMin: 40, humMax: 60, lightMin: 59 };\nt[msg.topic] = Number(msg.payload);      // msg.topic is the name of the slider, e.g. \"tempMax\"\nflow.set(\"thresholds\", t);\n\nconst commands = { tempMin: \"TMIN\", tempMax: \"TMAX\", humMin: \"HMIN\", humMax: \"HMAX\", lightMin: \"LMIN\" };\nlet value = t[msg.topic];\nif (msg.topic === \"lightMin\") {\n    value = Math.round(value * 1023 / 100);   // the Arduino uses the raw value (0-1023), not %\n}\nreturn { payload: commands[msg.topic] + \":\" + value + \"\\n\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1130,
+        "y": 1300,
+        "wires": [
+            [
+                "sb6_serialout"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_init_inject",
+        "type": "inject",
+        "z": "sb_tab",
+        "name": "At start (after 3 s)",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "x": 610,
+        "y": 1300,
+        "wires": [
+            [
+                "sb6_init"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_init",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Init thresholds",
+        "func": "// Runs once after deploy: sets the thresholds, shows them on the sliders\n// and sends them to the Arduino (it restarts when Node-RED connects).\nconst t = flow.get(\"thresholds\") || { tempMin: 20, tempMax: 24, humMin: 40, humMax: 60, lightMin: 59 };\nflow.set(\"thresholds\", t);\n\nconst toArduino = [\n    { payload: \"TMIN:\" + t.tempMin + \"\\n\" },\n    { payload: \"TMAX:\" + t.tempMax + \"\\n\" },\n    { payload: \"HMIN:\" + t.humMin + \"\\n\" },\n    { payload: \"HMAX:\" + t.humMax + \"\\n\" },\n    { payload: \"LMIN:\" + Math.round(t.lightMin * 1023 / 100) + \"\\n\" }\n];\n\nreturn [\n    { payload: t.tempMin }, { payload: t.tempMax },\n    { payload: t.humMin },  { payload: t.humMax },\n    { payload: t.lightMin },\n    toArduino\n];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 1220,
+        "wires": [
+            [
+                "sb6_sl_tmin"
+            ],
+            [
+                "sb6_sl_tmax"
+            ],
+            [
+                "sb6_sl_hmin"
+            ],
+            [
+                "sb6_sl_hmax"
+            ],
+            [
+                "sb6_sl_lmin"
+            ],
+            [
+                "sb6_serialout"
+            ]
+        ]
+    },
+    {
+        "id": "sb6_serialout",
+        "type": "serial out",
+        "z": "sb_tab",
+        "name": "Arduino out",
+        "serial": "sb_serialcfg",
+        "x": 1380,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "sb7_adv",
+        "type": "function",
+        "z": "sb_tab",
+        "name": "Advanced statistics",
+        "func": "// Advanced statistics for the student:\n//  - moving average + trend of the temperature (rising / falling / stable)\n//  - number of comfort alerts and time spent with an alert\n//  - study time (someone closer than 60 cm to the desk)\n//  - lowest and highest temperature, with the time they happened\n// A message with topic \"reset\" (Reset button) sets everything back to zero.\n\nconst STUDY_DISTANCE = 60;   // cm: closer than this = the student is sitting at the desk\nconst WINDOW = 10;           // number of readings for the moving average\n\nfunction emptyState() {\n    return { temps: [], alertCount: 0, alertSeconds: 0, inAlert: false,\n             studySeconds: 0, lastTime: null, min: null, max: null };\n}\n\n// Turns seconds into readable text, e.g. 3725 -> \"1 h 02 min\"\nfunction formatTime(seconds) {\n    const h = Math.floor(seconds / 3600);\n    const m = Math.floor((seconds % 3600) / 60);\n    const s = Math.floor(seconds % 60);\n    if (h > 0) return h + \" h \" + String(m).padStart(2, \"0\") + \" min\";\n    return m + \" min \" + String(s).padStart(2, \"0\") + \" s\";\n}\n\n// Average of a list of numbers\nfunction average(list) {\n    return list.reduce((sum, v) => sum + v, 0) / list.length;\n}\n\n// ---------- Reset ----------\nif (msg.topic === \"reset\") {\n    context.set(\"state\", emptyState());\n    return [{ payload: \"-\" }, { payload: \"0\" }, { payload: \"0 min 00 s\" },\n            { payload: \"0 min 00 s\" }, { payload: \"-\" }, { payload: \"-\" }];\n}\n\nlet st = context.get(\"state\") || emptyState();\nconst d = msg.payload;\nconst now = Date.now();\n\n// Seconds since the previous reading (max 5 s, in case Node-RED was paused)\nconst dt = st.lastTime ? Math.min((now - st.lastTime) / 1000, 5) : 0;\nst.lastTime = now;\n\n// ---------- 1. Moving average + trend ----------\nst.temps.push(d.temperature);\nif (st.temps.length > 2 * WINDOW) st.temps.shift();   // keep the last 20 readings\n\nconst recent = st.temps.slice(-WINDOW);                 // last 10 readings\nconst movingAvg = average(recent);\nlet trend = \"collecting data…\";\nif (st.temps.length === 2 * WINDOW) {\n    const older = st.temps.slice(0, WINDOW);            // the 10 readings before\n    const diff = movingAvg - average(older);\n    if (diff > 0.2)       trend = \"↑ rising\";\n    else if (diff < -0.2) trend = \"↓ falling\";\n    else                  trend = \"→ stable\";\n}\n\n// ---------- 2. Alerts: count + time ----------\nconst t = flow.get(\"thresholds\") || { tempMin: 20, tempMax: 24, humMin: 40, humMax: 60, lightMin: 59 };\nconst lightPercent = Math.round(d.lightRaw / 1023 * 100);\nconst alertNow = d.temperature > t.tempMax || d.temperature < t.tempMin ||\n                 d.humidity > t.humMax   || d.humidity < t.humMin ||\n                 lightPercent < t.lightMin;\n\nif (alertNow && !st.inAlert) st.alertCount++;   // a NEW alert starts\nif (alertNow) st.alertSeconds += dt;\nst.inAlert = alertNow;\n\n// ---------- 3. Study time ----------\nif (d.distance !== null && d.distance < STUDY_DISTANCE) st.studySeconds += dt;\n\n// ---------- 4. Min / max temperature with time ----------\nconst clock = new Date(now).toLocaleTimeString(\"en-GB\");   // e.g. 14:05:33\nif (st.min === null || d.temperature < st.min.value) st.min = { value: d.temperature, time: clock };\nif (st.max === null || d.temperature > st.max.value) st.max = { value: d.temperature, time: clock };\n\ncontext.set(\"state\", st);\n\nreturn [\n    { payload: movingAvg.toFixed(1) + \" °C   \" + trend },\n    { payload: st.alertCount + (st.alertCount === 1 ? \" alert\" : \" alerts\") },\n    { payload: formatTime(st.alertSeconds) },\n    { payload: formatTime(st.studySeconds) },\n    { payload: st.min.value.toFixed(1) + \" °C at \" + st.min.time },\n    { payload: st.max.value.toFixed(1) + \" °C at \" + st.max.time }\n];",
+        "outputs": 6,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 1580,
+        "wires": [
+            [
+                "sb7_t_avg"
+            ],
+            [
+                "sb7_t_count"
+            ],
+            [
+                "sb7_t_alerttime"
+            ],
+            [
+                "sb7_t_study"
+            ],
+            [
+                "sb7_t_min"
+            ],
+            [
+                "sb7_t_max"
+            ]
+        ]
+    },
+    {
+        "id": "sb7_t_avg",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "name": "Temperature (moving avg + trend)",
+        "label": "Temperature (moving avg + trend)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1010,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "sb7_t_count",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Comfort alerts",
+        "label": "Comfort alerts",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1010,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "sb7_t_alerttime",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Time with an alert",
+        "label": "Time with an alert",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1010,
+        "y": 1580,
+        "wires": []
+    },
+    {
+        "id": "sb7_t_study",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Study time at the desk",
+        "label": "Study time at the desk",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1010,
+        "y": 1620,
+        "wires": []
+    },
+    {
+        "id": "sb7_t_min",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "order": 5,
+        "width": "6",
+        "height": "1",
+        "name": "Lowest temperature",
+        "label": "Lowest temperature",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1010,
+        "y": 1660,
+        "wires": []
+    },
+    {
+        "id": "sb7_t_max",
+        "type": "ui-text",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "order": 6,
+        "width": "6",
+        "height": "1",
+        "name": "Highest temperature",
+        "label": "Highest temperature",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "x": 1010,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "sb7_btn_reset",
+        "type": "ui-button",
+        "z": "sb_tab",
+        "group": "sb7_grp_adv",
+        "name": "Reset statistics",
+        "label": "Reset statistics",
+        "order": 7,
+        "width": "6",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "restart",
+        "iconPosition": "left",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 480,
+        "y": 1600,
+        "wires": [
+            [
+                "sb7_adv"
+            ]
+        ]
+    },
+    {
+        "id": "sb8_banner",
+        "type": "ui-template",
+        "z": "sb_tab",
+        "group": "sb4_grp_alert",
+        "page": "",
+        "ui": "",
+        "name": "Status banner (HTML/CSS)",
+        "order": 1,
+        "width": "12",
+        "height": "1",
+        "head": "",
+        "format": "<!-- StudyBuddy status banner: my own widget made with HTML + CSS.\n     Green when everything is OK, red and blinking when there is an alert. -->\n<template>\n    <div :class=\"['sb-banner', isOk ? 'sb-ok' : 'sb-alert']\">\n        <span class=\"sb-icon\">{{ isOk ? '📚' : '⚠️' }}</span>\n        <span class=\"sb-text\">{{ text }}</span>\n    </div>\n</template>\n\n<script>\nexport default {\n    computed: {\n        // the text that \"Check thresholds\" sends, without the emoji at the start\n        text() {\n            if (!this.msg || !this.msg.payload) return 'Waiting for data…';\n            return String(this.msg.payload).replace(/^(✅|⚠️)\\s*/, '');\n        },\n        // OK = the message starts with the green check mark\n        isOk() {\n            return !!(this.msg && this.msg.payload && String(this.msg.payload).startsWith('✅'));\n        }\n    }\n}\n</script>\n\n<style scoped>\n.sb-banner {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    width: 100%;\n    padding: 14px 20px;\n    border-radius: 12px;\n    font-size: 20px;\n    font-weight: 700;\n    color: white;\n    transition: background-color 0.5s;\n}\n.sb-ok    { background: linear-gradient(90deg, #2e7d32, #66bb6a); }\n.sb-alert { background: linear-gradient(90deg, #c62828, #ef5350); animation: sb-pulse 1.5s infinite; }\n.sb-icon  { font-size: 28px; }\n\n@keyframes sb-pulse {\n    0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.6); }\n    50%      { box-shadow: 0 0 14px 4px rgba(198, 40, 40, 0.4); }\n}\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1530,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb8_css",
+        "type": "ui-template",
+        "z": "sb_tab",
+        "group": "",
+        "page": "",
+        "ui": "095e4e4c64bf4573",
+        "name": "StudyBuddy CSS (whole dashboard)",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "/* ===== StudyBuddy custom style (applies to the whole dashboard) ===== */\n\n/* Rounded cards with a soft green shadow */\n.nrdb-ui-group {\n    border-radius: 14px !important;\n    box-shadow: 0 2px 10px rgba(46, 125, 50, 0.15) !important;\n}\n\n/* Group titles in the StudyBuddy green */\n.nrdb-ui-group .v-card-title,\n.nrdb-ui-group-title {\n    color: #2e7d32 !important;\n    font-weight: 700 !important;\n}\n\n/* Friendlier buttons: rounded, no capital letters */\n.v-btn {\n    border-radius: 10px !important;\n    text-transform: none !important;\n    font-weight: 600 !important;\n    letter-spacing: 0 !important;\n}\n\n/* Page background: very light green */\n.v-main, .nrdb-layout-group--grid {\n    background-color: #f1f5f1 !important;\n}",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "site:style",
+        "className": "",
+        "x": 1550,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "sb4_notify",
+        "type": "ui-notification",
+        "z": "sb_tab",
+        "ui": "095e4e4c64bf4573",
+        "position": "top right",
+        "colorDefault": false,
+        "color": "#ea5353",
+        "displayTime": "5",
+        "showCountdown": true,
+        "outputs": 0,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "",
+        "showInput": false,
+        "inputType": "text",
+        "inputLabel": "",
+        "raw": false,
+        "className": "",
+        "name": "Alert notification",
+        "x": 1360,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "cfe2c1556cb3b2f5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.37.0",
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
