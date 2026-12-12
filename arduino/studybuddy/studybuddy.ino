@@ -34,11 +34,11 @@
 const int DHT_PIN    = 2;
 const int TILT_PIN   = 3;
 const int BUTTON_PIN = 4;
-const int TRIG_PIN   = 7;
-const int ECHO_PIN   = 8;
+const int TRIG_PIN   = 7; //distance
+const int ECHO_PIN   = 8; //distance
 const int RED_PIN    = 9;
 const int GREEN_PIN  = 10;
-const int BLUE_PIN   = 11;
+const int BLUE_PIN   = 11; 
 const int BUZZER_PIN = 12;
 const int LDR_PIN    = A0;
 
@@ -83,8 +83,8 @@ String inputBuffer    = "";    // characters of the command being received
 void setup() {
   Serial.begin(9600);
 
-  pinMode(BUTTON_PIN, INPUT_PULLUP);
-  pinMode(TILT_PIN, INPUT_PULLUP);
+  pinMode(BUTTON_PIN, INPUT_PULLUP); //button
+  pinMode(TILT_PIN, INPUT_PULLUP); //tilt
   tiltReading = digitalRead(TILT_PIN);
   tiltState = tiltReading;
   pinMode(TRIG_PIN, OUTPUT);
